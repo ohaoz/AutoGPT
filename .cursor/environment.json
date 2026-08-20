@@ -1,0 +1,17 @@
+{
+  "name": "AutoGPT Platform (agent server + builder)",
+  "user": "ubuntu",
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "terminals": [
+    {
+      "name": "backend (agent server :8000)",
+      "command": "cd rnd/autogpt_server && export PATH=\"$HOME/.local/bin:$PATH\" && poetry run app"
+    },
+    {
+      "name": "frontend (builder :3000)",
+      "command": "cd rnd/autogpt_builder && npm run dev"
+    }
+  ],
+  "ports": [3000, 8000]
+}
